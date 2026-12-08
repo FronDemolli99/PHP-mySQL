@@ -1,11 +1,22 @@
+
 <?php
 
-$conn = newmysqli("localhost", "root","","gym_db");
+$host = "localhost";
+$dbname = "gym_db";
+$username = "root";
+$password = "";
 
-if ($conn->connect_error){
-    die("conection failed: " . $conn->connect_error);
+try {
+    $conn = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
+    );
+
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+} catch(PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
 }
-
-$conn->set_charset("utf8mb4")
 
 ?>
