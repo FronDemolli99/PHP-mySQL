@@ -1,0 +1,78 @@
+Documentation of Debugging and Improving
+
+1. First Problem: Database Column Names
+Solution: I checked both databases and found the one that matched my project.
+
+The Problem: Some column names in my PHP code didn't match the database. For example, ussername was written incorrectly.
+
+Fix: I corrected the column names in register.php -lines 21 and 41 before fixing.
+
+2. Second Problem: Missing confirm_password Column
+Solution: I checked the users table in phpMyAdmin.
+
+The Problem: My code tried to save confirm_password, but that column didn't exist in the database.
+
+Fix: I removed it from the database query and kept it only to check if both passwords matched.
+
+3. Third Problem: Incorrect Movie Column Names
+Solution: I checked the movie table and compared its column names with my PHP files.
+
+The Problem: Used name like movie_name, but the database had movie-name.
+
+Fix: I changed the column names in addMovie.php, list_movies.php, and other related files.
+
+4. Fourth Problem: Bookings Page Error
+Solution: I checked the connection between the bookings and movies tables.
+
+The Problem: My code searched for movies.name, but that column didn't exist.
+
+Fix: I changed it to the correct column movie-name in bookings.php.
+
+5. Fifth Problem: Database Connection
+Solution: I checked my config.php file.
+
+The Problem: The database connection was missing some important settings.
+
+Fix: I improved the PDO connection and added better error handling.
+
+6. Sixth Problem: Movie Images Not Uploading
+Solution: I checked my movie upload form.
+
+The Problem: I forgot to add enctype="multipart/form-data" to the form.
+
+Fix: I added it in movies.php and fixed the upload code in addMovie.php.
+
+7. Seventh Problem: Admin Login Error
+Solution: I checked how my login sessions worked.
+
+The Problem: Some files checked for is_admin, but my login system didn't create that session.
+
+Fix: I changed the login checks to use $_SESSION['id'] to check if a user was logged in. Admin permissions still need a separate role system.
+
+8. Eighth Problem: Login and Registration
+Solution: I checked both my login and registration files.
+
+The Problem: Some database fields weren't being used correctly.
+
+Fix: I corrected the registration and login code and added password hashing using password_hash() and password_verify().
+
+9. Ninth Problem: Website Design
+Solution: I decided to improve the design of my website.
+
+The Problem: My pages had different styles and didn't really look like a movie website.
+
+Fix: I added a dark background, red colors, movie posters, and movie cards to make the website look more like a cinema platform. I also called it MovieZone.
+
+10. Tenth Problem: Website Navigation
+Solution: I checked all the links between my pages.
+
+The Problem: Some buttons and links weren't leading to the correct pages.
+
+Fix: I corrected the links and made it easier to move between Home, Movies, Bookings, and Details.
+
+11. Eleventh Problem: Booking form
+Solution: Fixed The Booking form and fixed the $bookings column is-approved wich was is-aproved.
+
+The Problem: The form wasn't showing up and after i fixed i saw a nother problem, there was smth wrong with the Status/is-approved.
+
+Fix: I corrected the is-approved tag to is-aproved and fixed the html problem of booking form.
